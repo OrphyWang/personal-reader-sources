@@ -99,6 +99,10 @@ BENCHMARK_BOOKS = [
     ("庆余年", "庆余年", ("猫腻",)),
     ("剑来", "剑来", ("烽火戏诸侯",)),
     ("全职高手", "全职高手", ("蝴蝶蓝",)),
+    ("天官赐福", "天官赐福", ("墨香铜臭",)),
+    ("难哄", "难哄", ("竹已",)),
+    ("偷偷藏不住", "偷偷藏不住", ("竹已",)),
+    ("某某", "某某", ("木苏里",)),
 ]
 
 
@@ -403,7 +407,7 @@ def probe_one(src):
             if mode == "JS":
                 text, st, el = fetch_text(client, url1, "GET", None, headers1, "utf-8")
                 if st == "OK":
-                    signals = sum(1 for k in ("小说", "书架", "玄幻", "都市", "章节", "阅读", "书库", "作者", "仙侠", "言情") if k in text)
+                    signals = sum(1 for k in ("小说", "书架", "玄幻", "都市", "章节", "阅读", "书库", "作者", "仙侠", "言情", "纯爱", "耽美", "快穿") if k in text)
                     if signals >= 3:
                         return src, "ALIVE_IOS_JS", el
                 return src, f"DEAD_JS_{st}", 99.0
@@ -429,7 +433,7 @@ def probe_one(src):
             _, urlg, methodg, bodyg, _, csg = do_search_request(src, "重生")
             textg, stg, elg = fetch_text(client, urlg, methodg, bodyg, headers1, csg)
             if stg == "OK":
-                signals = sum(1 for k in ("小说", "作者", "最新", "章节", "玄幻", "都市", "言情", "仙侠", "历史", "科幻", "完结", "连载") if k in textg)
+                signals = sum(1 for k in ("小说", "作者", "最新", "章节", "玄幻", "都市", "言情", "仙侠", "历史", "科幻", "完结", "连载", "纯爱", "耽美", "快穿") if k in textg)
                 no_res = any(bad in textg for bad in ("没有找到", "未找到相关", "搜索结果为0", "暂无相关", "搜不到", "0条结果"))
                 if textg.count("重生") >= 4 and signals >= 3 and not no_res:
                     return src, "HIT_GENERAL_NOVEL", elg
