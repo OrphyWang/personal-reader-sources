@@ -1,0 +1,42 @@
+name: Weekly Refresh Verified Novel Sources
+
+on:
+  schedule:
+    # Every Monday 04:00 Beijing Time (Sunday 20:00 UTC)
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
+
+jobs:
+  refresh-sources:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout sources repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --quiet httpx beautifulsoup4
+
+      - name: Aggregate, filter, and live-verify pure-novel sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/refresh_sources.py
+
+      - name: Commit and push updated bookSources.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain bookSources.json meta.json)" ]; then
+            COUNT=$(python3 -c "import json; print(len(json.load(open('bookSources.json', encoding='utf-8'))))")
+            git add bookSources.json meta.json
+            git commit -m "chore(sources): auto-refresh ${COUNT} live verified pure-novel sources"
+            git push
+          else
+            echo "No source changes to commit."
+          fi
