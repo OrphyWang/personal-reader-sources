@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-11-30T01:46:33.728062+00:00",
-  "sourceCount": 270,
+  "updatedAt": "2026-12-07T01:41:30.553605+00:00",
+  "sourceCount": 261,
   "tierBreakdown": {
-    "HIT_TARGET_BOOK": 66,
-    "HIT_BENCHMARK_BOOK": 129,
-    "HIT_GENERAL_NOVEL": 42,
-    "ALIVE_IOS_JS": 33
+    "HIT_TARGET_BOOK": 65,
+    "HIT_BENCHMARK_BOOK": 128,
+    "HIT_GENERAL_NOVEL": 37,
+    "ALIVE_IOS_JS": 31
   },
-  "candidatesProbed": 1920,
-  "sha256": "7cf73ae9a5563c51d00a5e5d1fef84c0f1bc98828db73f46af82c726c01c01de",
+  "candidatesProbed": 1906,
+  "sha256": "f3c6c68f1e7ba4eb02dda141b3697d0c1fec133739429c42831082398453e352",
   "cdnUrls": [
     "https://cdn.jsdelivr.net/gh/OrphyWang/personal-reader-sources@main/bookSources.json",
     "https://raw.githubusercontent.com/OrphyWang/personal-reader-sources/main/bookSources.json"
